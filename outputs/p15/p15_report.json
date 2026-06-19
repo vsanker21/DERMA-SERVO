@@ -1,0 +1,1056 @@
+{
+  "phase": "P15",
+  "rationale": {
+    "expert_masks": "ISIC 2018 clinician segmentations replace GrabCut pseudo-labels",
+    "deferral": "Selective prediction at 75-80% auth bounds p95 HD95 on treated cases",
+    "clinical_mode": "Mandatory multi-gate AND deferral; metrics conditional on authorized subset"
+  },
+  "expert_nnu": "G:\\Robotic Surgery\\compute\\models\\segmentation_expert_best.pt",
+  "expert_medsam": "G:\\Robotic Surgery\\compute\\models\\medsam_expert_best.pt",
+  "hybrid_eval": {
+    "n_samples": 500,
+    "model_type": "nnu_net_precision",
+    "use_sam2": false,
+    "refine_backend": "medsam",
+    "sam2_model_id": null,
+    "medsam_checkpoint": "G:\\Robotic Surgery\\compute\\models\\medsam_expert_best.pt",
+    "sam2_refined_count": 500,
+    "sam2_refined_rate": 1.0,
+    "full_cohort": {
+      "mean_dice": 0.8963955436944961,
+      "mean_hd95_mm": 1.0018327566919474,
+      "p95_hd95_mm": 3.824552680258543,
+      "mean_under_seg": 0.08121120233165485,
+      "mean_assd_mm": 0.17494528177617513
+    },
+    "operating_point": {
+      "confidence_threshold": 0.85,
+      "variance_threshold": 0.02,
+      "tail_risk_threshold": 0.05
+    },
+    "authorized_subset": {
+      "n_authorized": 471,
+      "authorization_rate": 0.942,
+      "mean_dice": 0.919540127498076,
+      "mean_hd95_mm": 0.5100070718531875,
+      "p95_hd95_mm": 2.1057594870582825,
+      "mean_under_seg": 0.08252371699920562,
+      "mean_assd_mm": 0.07311589431344614
+    },
+    "tail_calibration": null,
+    "tail_acceptance": false,
+    "tail_reasons": [
+      "p95_hd95_exceeded",
+      "under_segmentation_exceeded"
+    ],
+    "pixels_per_mm": 12.8,
+    "field_of_view_mm": 20.0,
+    "image_size_px": 512,
+    "checkpoint": "G:\\Robotic Surgery\\compute\\models\\segmentation_expert_best.pt",
+    "device": "cuda"
+  },
+  "deferral": {
+    "rationale": {
+      "framework": "selective_prediction_risk_coverage",
+      "target_authorization_band": [
+        0.75,
+        0.8
+      ],
+      "p95_hd95_limit_mm": 1.0,
+      "under_seg_limit": 0.03,
+      "gate_logic": "AND(confidence, variance, tail_risk, non_empty_conservative_field)",
+      "interpretation": "Reported boundary metrics apply only to authorized cases. Deferred cases require re-imaging, manual review, or alternative workflow."
+    },
+    "grid": [
+      {
+        "n": 453,
+        "mean_dice": 0.9243286205969635,
+        "mean_hd95_mm": 0.4369884032686574,
+        "p95_hd95_mm": 1.516857699551894,
+        "p99_hd95_mm": 3.6292257321821744,
+        "mean_under_seg": 0.08238897746450508,
+        "mean_assd_mm": 0.06330296843808379,
+        "tail_risk_threshold": 0.05,
+        "authorization_rate": 0.906,
+        "n_deferred": 47,
+        "meets_p95": false,
+        "meets_under_seg": false
+      },
+      {
+        "n": 456,
+        "mean_dice": 0.92363862235818,
+        "mean_hd95_mm": 0.4460312213302661,
+        "p95_hd95_mm": 1.6582012096144254,
+        "p99_hd95_mm": 3.627485658522664,
+        "mean_under_seg": 0.08242203169959084,
+        "mean_assd_mm": 0.06430898473529557,
+        "tail_risk_threshold": 0.055,
+        "authorization_rate": 0.912,
+        "n_deferred": 44,
+        "meets_p95": false,
+        "meets_under_seg": false
+      },
+      {
+        "n": 457,
+        "mean_dice": 0.9226319234272061,
+        "mean_hd95_mm": 0.4526066715227334,
+        "p95_hd95_mm": 1.6798964305643962,
+        "p99_hd95_mm": 3.626905633969495,
+        "mean_under_seg": 0.0822416771444495,
+        "mean_assd_mm": 0.06551846913325567,
+        "tail_risk_threshold": 0.06,
+        "authorization_rate": 0.914,
+        "n_deferred": 43,
+        "meets_p95": false,
+        "meets_under_seg": false
+      },
+      {
+        "n": 459,
+        "mean_dice": 0.9221566233759612,
+        "mean_hd95_mm": 0.45944176067467857,
+        "p95_hd95_mm": 1.7556410198628305,
+        "p99_hd95_mm": 3.625745584863157,
+        "mean_under_seg": 0.08223806845856373,
+        "mean_assd_mm": 0.06629104355487137,
+        "tail_risk_threshold": 0.065,
+        "authorization_rate": 0.918,
+        "n_deferred": 41,
+        "meets_p95": false,
+        "meets_under_seg": false
+      },
+      {
+        "n": 460,
+        "mean_dice": 0.9219291578168455,
+        "mean_hd95_mm": 0.46422990315348206,
+        "p95_hd95_mm": 1.7559879858437393,
+        "p99_hd95_mm": 3.6251655603099846,
+        "mean_under_seg": 0.08227703688958529,
+        "mean_assd_mm": 0.06683510917647169,
+        "tail_risk_threshold": 0.07,
+        "authorization_rate": 0.92,
+        "n_deferred": 40,
+        "meets_p95": false,
+        "meets_under_seg": false
+      },
+      {
+        "n": 463,
+        "mean_dice": 0.9218269950885237,
+        "mean_hd95_mm": 0.4660878680650837,
+        "p95_hd95_mm": 1.7556410198628305,
+        "p99_hd95_mm": 3.6234254866504774,
+        "mean_under_seg": 0.08183198726975963,
+        "mean_assd_mm": 0.06718198089239727,
+        "tail_risk_threshold": 0.075,
+        "authorization_rate": 0.926,
+        "n_deferred": 37,
+        "meets_p95": false,
+        "meets_under_seg": false
+      },
+      {
+        "n": 464,
+        "mean_dice": 0.9216101337866537,
+        "mean_hd95_mm": 0.4708179408056245,
+        "p95_hd95_mm": 1.7615394415382846,
+        "p99_hd95_mm": 3.6228454620973083,
+        "mean_under_seg": 0.08165890709977038,
+        "mean_assd_mm": 0.06775394279870804,
+        "tail_risk_threshold": 0.08,
+        "authorization_rate": 0.928,
+        "n_deferred": 36,
+        "meets_p95": false,
+        "meets_under_seg": false
+      },
+      {
+        "n": 464,
+        "mean_dice": 0.9216101337866537,
+        "mean_hd95_mm": 0.4708179408056245,
+        "p95_hd95_mm": 1.7615394415382846,
+        "p99_hd95_mm": 3.6228454620973083,
+        "mean_under_seg": 0.08165890709977038,
+        "mean_assd_mm": 0.06775394279870804,
+        "tail_risk_threshold": 0.085,
+        "authorization_rate": 0.928,
+        "n_deferred": 36,
+        "meets_p95": false,
+        "meets_under_seg": false
+      },
+      {
+        "n": 465,
+        "mean_dice": 0.9211885808616556,
+        "mean_hd95_mm": 0.47636645873862526,
+        "p95_hd95_mm": 1.8381241083967872,
+        "p99_hd95_mm": 3.622265437544139,
+        "mean_under_seg": 0.08239565667422884,
+        "mean_assd_mm": 0.06840387773810208,
+        "tail_risk_threshold": 0.09,
+        "authorization_rate": 0.93,
+        "n_deferred": 35,
+        "meets_p95": false,
+        "meets_under_seg": false
+      },
+      {
+        "n": 466,
+        "mean_dice": 0.9208717767005314,
+        "mean_hd95_mm": 0.4825077044696309,
+        "p95_hd95_mm": 1.929096262656434,
+        "p99_hd95_mm": 3.62168541299097,
+        "mean_under_seg": 0.08238183672874967,
+        "mean_assd_mm": 0.06908582776348997,
+        "tail_risk_threshold": 0.095,
+        "authorization_rate": 0.932,
+        "n_deferred": 34,
+        "meets_p95": false,
+        "meets_under_seg": false
+      },
+      {
+        "n": 467,
+        "mean_dice": 0.9208781878749104,
+        "mean_hd95_mm": 0.4820035186831877,
+        "p95_hd95_mm": 1.9242905151877199,
+        "p99_hd95_mm": 3.621105388437798,
+        "mean_under_seg": 0.08248722526256844,
+        "mean_assd_mm": 0.06904922260125561,
+        "tail_risk_threshold": 0.1,
+        "authorization_rate": 0.934,
+        "n_deferred": 33,
+        "meets_p95": false,
+        "meets_under_seg": false
+      },
+      {
+        "n": 467,
+        "mean_dice": 0.9208781878749104,
+        "mean_hd95_mm": 0.4820035186831877,
+        "p95_hd95_mm": 1.9242905151877199,
+        "p99_hd95_mm": 3.621105388437798,
+        "mean_under_seg": 0.08248722526256844,
+        "mean_assd_mm": 0.06904922260125561,
+        "tail_risk_threshold": 0.105,
+        "authorization_rate": 0.934,
+        "n_deferred": 33,
+        "meets_p95": false,
+        "meets_under_seg": false
+      },
+      {
+        "n": 467,
+        "mean_dice": 0.9208781878749104,
+        "mean_hd95_mm": 0.4820035186831877,
+        "p95_hd95_mm": 1.9242905151877199,
+        "p99_hd95_mm": 3.621105388437798,
+        "mean_under_seg": 0.08248722526256844,
+        "mean_assd_mm": 0.06904922260125561,
+        "tail_risk_threshold": 0.11,
+        "authorization_rate": 0.934,
+        "n_deferred": 33,
+        "meets_p95": false,
+        "meets_under_seg": false
+      },
+      {
+        "n": 469,
+        "mean_dice": 0.9201401211559646,
+        "mean_hd95_mm": 0.4971150022523035,
+        "p95_hd95_mm": 2.0080861557783467,
+        "p99_hd95_mm": 3.787661812102579,
+        "mean_under_seg": 0.08227602634937636,
+        "mean_assd_mm": 0.07143667066892681,
+        "tail_risk_threshold": 0.115,
+        "authorization_rate": 0.938,
+        "n_deferred": 31,
+        "meets_p95": false,
+        "meets_under_seg": false
+      },
+      {
+        "n": 471,
+        "mean_dice": 0.919540127498076,
+        "mean_hd95_mm": 0.5100070718531875,
+        "p95_hd95_mm": 2.1057594870582825,
+        "p99_hd95_mm": 3.7796446369053616,
+        "mean_under_seg": 0.08252371699920562,
+        "mean_assd_mm": 0.07311589431344614,
+        "tail_risk_threshold": 0.12,
+        "authorization_rate": 0.942,
+        "n_deferred": 29,
+        "meets_p95": false,
+        "meets_under_seg": false
+      }
+    ],
+    "recommended": {
+      "n": 453,
+      "mean_dice": 0.9243286205969635,
+      "mean_hd95_mm": 0.4369884032686574,
+      "p95_hd95_mm": 1.516857699551894,
+      "p99_hd95_mm": 3.6292257321821744,
+      "mean_under_seg": 0.08238897746450508,
+      "mean_assd_mm": 0.06330296843808379,
+      "tail_risk_threshold": 0.05,
+      "authorization_rate": 0.906,
+      "n_deferred": 47,
+      "meets_p95": false,
+      "meets_under_seg": false
+    },
+    "selection_note": "min_p95_nearest_target_auth",
+    "feasible_points": [],
+    "n_cohort": 500
+  },
+  "cohort": {
+    "n_total": 500,
+    "n_authorized": 451,
+    "n_blocked": 49,
+    "authorization_rate": 0.902,
+    "mean_gt_dice": 0.4616358422034189,
+    "std_gt_dice": 0.14362259150081702,
+    "mean_confidence": 0.9992723794411049,
+    "mean_variance": 0.0005872296416470135,
+    "mean_conservative_margin_mm": 2.6943775788835094,
+    "mean_confidence_authorized": 1.0,
+    "checkpoint": "G:\\Robotic Surgery\\compute\\models\\segmentation_expert_best.pt",
+    "device": "cuda",
+    "use_ensemble_gate": true,
+    "use_sam2": false,
+    "tail_risk_threshold": 0.05,
+    "variance_threshold": 0.02
+  },
+  "blocked_analysis": {
+    "n_total": 500,
+    "n_authorized": 451,
+    "n_blocked": 49,
+    "authorization_rate": 0.902,
+    "mean_gt_dice": 0.4616358422034189,
+    "mean_gt_dice_authorized": 0.4682373049318095,
+    "mean_gt_dice_blocked": 0.40087544035639555,
+    "confidence_bins": {
+      "below_threshold": {
+        "n": 0,
+        "mean_gt_dice": null,
+        "mean_confidence": null,
+        "mean_variance": null
+      },
+      "mid_085_092": {
+        "n": 0,
+        "mean_gt_dice": null,
+        "mean_confidence": null,
+        "mean_variance": null
+      },
+      "high_ge_092": {
+        "n": 500,
+        "mean_gt_dice": 0.4616358422034189,
+        "mean_confidence": 0.9992723794411049,
+        "mean_variance": 0.0005872296416470135
+      }
+    },
+    "blocked_breakdown": {
+      "low_confidence": 0,
+      "high_variance": 0,
+      "empty_conservative_field": 2,
+      "tail_risk": 47,
+      "both_conf_and_variance": 0
+    },
+    "blocked_details": [
+      {
+        "image": "G:\\Robotic Surgery\\compute\\data\\public\\isic\\images\\ISIC_HF_00069.jpg",
+        "perception_confidence": 1.0,
+        "ensemble_variance": 0.001456473139114678,
+        "field_coverage_pct": 17.789077758789062,
+        "n_active_tiles": 14,
+        "gt_dice": 0.6481568998134093,
+        "block_reasons": [
+          "tail_risk"
+        ]
+      },
+      {
+        "image": "G:\\Robotic Surgery\\compute\\data\\public\\isic\\images\\ISIC_HF_00082.jpg",
+        "perception_confidence": 1.0,
+        "ensemble_variance": 0.002485041506588459,
+        "field_coverage_pct": 11.320877075195312,
+        "n_active_tiles": 9,
+        "gt_dice": 0.6079825041065552,
+        "block_reasons": [
+          "tail_risk"
+        ]
+      },
+      {
+        "image": "G:\\Robotic Surgery\\compute\\data\\public\\isic\\images\\ISIC_HF_00085.jpg",
+        "perception_confidence": 1.0,
+        "ensemble_variance": 0.0006706501008011401,
+        "field_coverage_pct": 3.7311553955078125,
+        "n_active_tiles": 3,
+        "gt_dice": 0.4877511698522374,
+        "block_reasons": [
+          "tail_risk"
+        ]
+      },
+      {
+        "image": "G:\\Robotic Surgery\\compute\\data\\public\\isic\\images\\ISIC_HF_00086.jpg",
+        "perception_confidence": 1.0,
+        "ensemble_variance": 0.001490686321631074,
+        "field_coverage_pct": 1.165771484375,
+        "n_active_tiles": 1,
+        "gt_dice": 0.260206905391451,
+        "block_reasons": [
+          "tail_risk"
+        ]
+      },
+      {
+        "image": "G:\\Robotic Surgery\\compute\\data\\public\\isic\\images\\ISIC_HF_00087.jpg",
+        "perception_confidence": 1.0,
+        "ensemble_variance": 0.0011318284086883068,
+        "field_coverage_pct": 4.3834686279296875,
+        "n_active_tiles": 3,
+        "gt_dice": 0.27453322662818763,
+        "block_reasons": [
+          "tail_risk"
+        ]
+      },
+      {
+        "image": "G:\\Robotic Surgery\\compute\\data\\public\\isic\\images\\ISIC_HF_00089.jpg",
+        "perception_confidence": 1.0,
+        "ensemble_variance": 0.001307948841713369,
+        "field_coverage_pct": 0.4695892333984375,
+        "n_active_tiles": 1,
+        "gt_dice": 0.34467310662961315,
+        "block_reasons": [
+          "tail_risk"
+        ]
+      },
+      {
+        "image": "G:\\Robotic Surgery\\compute\\data\\public\\isic\\images\\ISIC_HF_00103.jpg",
+        "perception_confidence": 1.0,
+        "ensemble_variance": 0.0012735581258311868,
+        "field_coverage_pct": 4.3731689453125,
+        "n_active_tiles": 3,
+        "gt_dice": 0.38986566911426856,
+        "block_reasons": [
+          "tail_risk"
+        ]
+      },
+      {
+        "image": "G:\\Robotic Surgery\\compute\\data\\public\\isic\\images\\ISIC_HF_00119.jpg",
+        "perception_confidence": 1.0,
+        "ensemble_variance": 0.0008936845697462559,
+        "field_coverage_pct": 1.3027191162109375,
+        "n_active_tiles": 1,
+        "gt_dice": 0.44275897838436673,
+        "block_reasons": [
+          "tail_risk"
+        ]
+      },
+      {
+        "image": "G:\\Robotic Surgery\\compute\\data\\public\\isic\\images\\ISIC_HF_00149.jpg",
+        "perception_confidence": 1.0,
+        "ensemble_variance": 0.0020484235137701035,
+        "field_coverage_pct": 10.022735595703125,
+        "n_active_tiles": 8,
+        "gt_dice": 0.3812889919694202,
+        "block_reasons": [
+          "tail_risk"
+        ]
+      },
+      {
+        "image": "G:\\Robotic Surgery\\compute\\data\\public\\isic\\images\\ISIC_HF_00153.jpg",
+        "perception_confidence": 1.0,
+        "ensemble_variance": 0.0016206399304792285,
+        "field_coverage_pct": 12.4481201171875,
+        "n_active_tiles": 10,
+        "gt_dice": 0.6070361952740752,
+        "block_reasons": [
+          "tail_risk"
+        ]
+      },
+      {
+        "image": "G:\\Robotic Surgery\\compute\\data\\public\\isic\\images\\ISIC_HF_00208.jpg",
+        "perception_confidence": 1.0,
+        "ensemble_variance": 0.0009194373269565403,
+        "field_coverage_pct": 25.72479248046875,
+        "n_active_tiles": 20,
+        "gt_dice": 0.7397985867704902,
+        "block_reasons": [
+          "tail_risk"
+        ]
+      },
+      {
+        "image": "G:\\Robotic Surgery\\compute\\data\\public\\isic\\images\\ISIC_HF_00247.jpg",
+        "perception_confidence": 1.0,
+        "ensemble_variance": 0.0022178601939231157,
+        "field_coverage_pct": 23.056793212890625,
+        "n_active_tiles": 18,
+        "gt_dice": 0.5660839517713945,
+        "block_reasons": [
+          "tail_risk"
+        ]
+      },
+      {
+        "image": "G:\\Robotic Surgery\\compute\\data\\public\\isic\\images\\ISIC_HF_00254.jpg",
+        "perception_confidence": 1.0,
+        "ensemble_variance": 0.006877482403069735,
+        "field_coverage_pct": 14.351272583007812,
+        "n_active_tiles": 11,
+        "gt_dice": 0.6266743446614867,
+        "block_reasons": [
+          "tail_risk"
+        ]
+      },
+      {
+        "image": "G:\\Robotic Surgery\\compute\\data\\public\\isic\\images\\ISIC_HF_00261.jpg",
+        "perception_confidence": 1.0,
+        "ensemble_variance": 0.004788846243172884,
+        "field_coverage_pct": 35.30693054199219,
+        "n_active_tiles": 28,
+        "gt_dice": 0.6890967773169149,
+        "block_reasons": [
+          "tail_risk"
+        ]
+      },
+      {
+        "image": "G:\\Robotic Surgery\\compute\\data\\public\\isic\\images\\ISIC_HF_00263.jpg",
+        "perception_confidence": 0.9779396914851939,
+        "ensemble_variance": 0.0014685525093227625,
+        "field_coverage_pct": 45.9747314453125,
+        "n_active_tiles": 37,
+        "gt_dice": 0.7059402662330867,
+        "block_reasons": [
+          "tail_risk"
+        ]
+      },
+      {
+        "image": "G:\\Robotic Surgery\\compute\\data\\public\\isic\\images\\ISIC_HF_00264.jpg",
+        "perception_confidence": 1.0,
+        "ensemble_variance": 0.0029738210141658783,
+        "field_coverage_pct": 39.25971984863281,
+        "n_active_tiles": 31,
+        "gt_dice": 0.6034347295851018,
+        "block_reasons": [
+          "tail_risk"
+        ]
+      },
+      {
+        "image": "G:\\Robotic Surgery\\compute\\data\\public\\isic\\images\\ISIC_HF_00268.jpg",
+        "perception_confidence": 1.0,
+        "ensemble_variance": 0.0011096606031060219,
+        "field_coverage_pct": 50.031280517578125,
+        "n_active_tiles": 40,
+        "gt_dice": 0.7898632535400433,
+        "block_reasons": [
+          "tail_risk"
+        ]
+      },
+      {
+        "image": "G:\\Robotic Surgery\\compute\\data\\public\\isic\\images\\ISIC_HF_00274.jpg",
+        "perception_confidence": 1.0,
+        "ensemble_variance": 0.0022645120043307543,
+        "field_coverage_pct": 7.77740478515625,
+        "n_active_tiles": 6,
+        "gt_dice": 0.5110089208899594,
+        "block_reasons": [
+          "tail_risk"
+        ]
+      },
+      {
+        "image": "G:\\Robotic Surgery\\compute\\data\\public\\isic\\images\\ISIC_HF_00278.jpg",
+        "perception_confidence": 0.9824233881063966,
+        "ensemble_variance": 0.0036253053694963455,
+        "field_coverage_pct": 0.8174896240234375,
+        "n_active_tiles": 1,
+        "gt_dice": 0.1689453125338157,
+        "block_reasons": [
+          "tail_risk"
+        ]
+      },
+      {
+        "image": "G:\\Robotic Surgery\\compute\\data\\public\\isic\\images\\ISIC_HF_00283.jpg",
+        "perception_confidence": 1.0,
+        "ensemble_variance": 0.002499478403478861,
+        "field_coverage_pct": 13.544082641601562,
+        "n_active_tiles": 10,
+        "gt_dice": 0.4235491872207972,
+        "block_reasons": [
+          "tail_risk"
+        ]
+      },
+      {
+        "image": "G:\\Robotic Surgery\\compute\\data\\public\\isic\\images\\ISIC_HF_00295.jpg",
+        "perception_confidence": 1.0,
+        "ensemble_variance": 0.0019711994100362062,
+        "field_coverage_pct": 9.098434448242188,
+        "n_active_tiles": 7,
+        "gt_dice": 0.4179452784824062,
+        "block_reasons": [
+          "tail_risk"
+        ]
+      },
+      {
+        "image": "G:\\Robotic Surgery\\compute\\data\\public\\isic\\images\\ISIC_HF_00345.jpg",
+        "perception_confidence": 1.0,
+        "ensemble_variance": 0.0019432127010077238,
+        "field_coverage_pct": 6.8202972412109375,
+        "n_active_tiles": 5,
+        "gt_dice": 0.5461362018580063,
+        "block_reasons": [
+          "tail_risk"
+        ]
+      },
+      {
+        "image": "G:\\Robotic Surgery\\compute\\data\\public\\isic\\images\\ISIC_HF_00380.jpg",
+        "perception_confidence": 1.0,
+        "ensemble_variance": 0.0005599249852821231,
+        "field_coverage_pct": 10.869216918945312,
+        "n_active_tiles": 8,
+        "gt_dice": 0.5760684810921743,
+        "block_reasons": [
+          "tail_risk"
+        ]
+      },
+      {
+        "image": "G:\\Robotic Surgery\\compute\\data\\public\\isic\\images\\ISIC_HF_00386.jpg",
+        "perception_confidence": 1.0,
+        "ensemble_variance": 0.0035224296152591705,
+        "field_coverage_pct": 23.507308959960938,
+        "n_active_tiles": 19,
+        "gt_dice": 0.5842811131826261,
+        "block_reasons": [
+          "tail_risk"
+        ]
+      },
+      {
+        "image": "G:\\Robotic Surgery\\compute\\data\\public\\isic\\images\\ISIC_HF_00424.jpg",
+        "perception_confidence": 1.0,
+        "ensemble_variance": 0.0030998128931969404,
+        "field_coverage_pct": 11.080169677734375,
+        "n_active_tiles": 8,
+        "gt_dice": 0.552400280122445,
+        "block_reasons": [
+          "tail_risk"
+        ]
+      },
+      {
+        "image": "G:\\Robotic Surgery\\compute\\data\\public\\isic\\images\\ISIC_HF_00426.jpg",
+        "perception_confidence": 1.0,
+        "ensemble_variance": 0.0006595342420041561,
+        "field_coverage_pct": 10.3424072265625,
+        "n_active_tiles": 8,
+        "gt_dice": 0.462185300664566,
+        "block_reasons": [
+          "tail_risk"
+        ]
+      },
+      {
+        "image": "G:\\Robotic Surgery\\compute\\data\\public\\isic\\images\\ISIC_HF_00431.jpg",
+        "perception_confidence": 1.0,
+        "ensemble_variance": 0.0005546475877054036,
+        "field_coverage_pct": 9.018325805664062,
+        "n_active_tiles": 7,
+        "gt_dice": 0.4543095993174112,
+        "block_reasons": [
+          "tail_risk"
+        ]
+      },
+      {
+        "image": "G:\\Robotic Surgery\\compute\\data\\public\\isic\\images\\ISIC_HF_00434.jpg",
+        "perception_confidence": 1.0,
+        "ensemble_variance": 0.0007815284188836813,
+        "field_coverage_pct": 9.71832275390625,
+        "n_active_tiles": 7,
+        "gt_dice": 0.6245101867737028,
+        "block_reasons": [
+          "tail_risk"
+        ]
+      },
+      {
+        "image": "G:\\Robotic Surgery\\compute\\data\\public\\isic\\images\\ISIC_HF_00450.jpg",
+        "perception_confidence": 1.0,
+        "ensemble_variance": 0.0005764029920101166,
+        "field_coverage_pct": 30.57861328125,
+        "n_active_tiles": 24,
+        "gt_dice": 0.7086548973102196,
+        "block_reasons": [
+          "tail_risk"
+        ]
+      },
+      {
+        "image": "G:\\Robotic Surgery\\compute\\data\\public\\isic\\images\\ISIC_HF_00458.jpg",
+        "perception_confidence": 1.0,
+        "ensemble_variance": 0.005168554373085499,
+        "field_coverage_pct": 0.455474853515625,
+        "n_active_tiles": 1,
+        "gt_dice": 0.0938384156281893,
+        "block_reasons": [
+          "tail_risk"
+        ]
+      },
+      {
+        "image": "G:\\Robotic Surgery\\compute\\data\\public\\isic\\images\\ISIC_HF_00459.jpg",
+        "perception_confidence": 1.0,
+        "ensemble_variance": 0.0005130412755534053,
+        "field_coverage_pct": 2.2945404052734375,
+        "n_active_tiles": 1,
+        "gt_dice": 0.45119251495546586,
+        "block_reasons": [
+          "tail_risk"
+        ]
+      },
+      {
+        "image": "G:\\Robotic Surgery\\compute\\data\\public\\isic\\images\\ISIC_HF_00470.jpg",
+        "perception_confidence": 1.0,
+        "ensemble_variance": 0.002252165460959077,
+        "field_coverage_pct": 17.51556396484375,
+        "n_active_tiles": 14,
+        "gt_dice": 0.6758823745929418,
+        "block_reasons": [
+          "tail_risk"
+        ]
+      },
+      {
+        "image": "G:\\Robotic Surgery\\compute\\data\\public\\isic\\images\\ISIC_HF_00478.jpg",
+        "perception_confidence": 0.9684885406326532,
+        "ensemble_variance": 7.828805246390402e-05,
+        "field_coverage_pct": 53.511810302734375,
+        "n_active_tiles": 43,
+        "gt_dice": 0.07744552401338523,
+        "block_reasons": [
+          "tail_risk"
+        ]
+      },
+      {
+        "image": "G:\\Robotic Surgery\\compute\\data\\public\\isic\\images\\ISIC_HF_00479.jpg",
+        "perception_confidence": 0.9796023003884405,
+        "ensemble_variance": 0.00013207571464590728,
+        "field_coverage_pct": 26.691436767578125,
+        "n_active_tiles": 21,
+        "gt_dice": 0.11386162550024342,
+        "block_reasons": [
+          "tail_risk"
+        ]
+      },
+      {
+        "image": "G:\\Robotic Surgery\\compute\\data\\public\\isic\\images\\ISIC_HF_00480.jpg",
+        "perception_confidence": 0.9760247664483346,
+        "ensemble_variance": 0.000135805006721057,
+        "field_coverage_pct": 39.699554443359375,
+        "n_active_tiles": 32,
+        "gt_dice": 0.11054891938248268,
+        "block_reasons": [
+          "tail_risk"
+        ]
+      },
+      {
+        "image": "G:\\Robotic Surgery\\compute\\data\\public\\isic\\images\\ISIC_HF_00481.jpg",
+        "perception_confidence": 0.9882579111163585,
+        "ensemble_variance": 0.00021888938499614596,
+        "field_coverage_pct": 3.852081298828125,
+        "n_active_tiles": 3,
+        "gt_dice": 0.21781203875032462,
+        "block_reasons": [
+          "tail_risk"
+        ]
+      },
+      {
+        "image": "G:\\Robotic Surgery\\compute\\data\\public\\isic\\images\\ISIC_HF_00482.jpg",
+        "perception_confidence": 0.9812079426022954,
+        "ensemble_variance": 0.00013309213682077825,
+        "field_coverage_pct": 21.579360961914062,
+        "n_active_tiles": 17,
+        "gt_dice": 0.13907653423294153,
+        "block_reasons": [
+          "tail_risk"
+        ]
+      },
+      {
+        "image": "G:\\Robotic Surgery\\compute\\data\\public\\isic\\images\\ISIC_HF_00483.jpg",
+        "perception_confidence": 0.9415959876710764,
+        "ensemble_variance": 0.0009259930811822414,
+        "field_coverage_pct": 0.4222869873046875,
+        "n_active_tiles": 1,
+        "gt_dice": 0.0020060181653843733,
+        "block_reasons": [
+          "tail_risk"
+        ]
+      },
+      {
+        "image": "G:\\Robotic Surgery\\compute\\data\\public\\isic\\images\\ISIC_HF_00484.jpg",
+        "perception_confidence": 0.9724160399513831,
+        "ensemble_variance": 0.0007894978043623269,
+        "field_coverage_pct": 3.1024932861328125,
+        "n_active_tiles": 2,
+        "gt_dice": 0.3015904973289316,
+        "block_reasons": [
+          "tail_risk"
+        ]
+      },
+      {
+        "image": "G:\\Robotic Surgery\\compute\\data\\public\\isic\\images\\ISIC_HF_00485.jpg",
+        "perception_confidence": 1.0,
+        "ensemble_variance": 0.0010854917345568538,
+        "field_coverage_pct": 2.941131591796875,
+        "n_active_tiles": 2,
+        "gt_dice": 0.44317209221606196,
+        "block_reasons": [
+          "tail_risk"
+        ]
+      },
+      {
+        "image": "G:\\Robotic Surgery\\compute\\data\\public\\isic\\images\\ISIC_HF_00486.jpg",
+        "perception_confidence": 0.9826544506634561,
+        "ensemble_variance": 0.00018864378216676414,
+        "field_coverage_pct": 14.410400390625,
+        "n_active_tiles": 11,
+        "gt_dice": 0.2751943893996769,
+        "block_reasons": [
+          "tail_risk"
+        ]
+      },
+      {
+        "image": "G:\\Robotic Surgery\\compute\\data\\public\\isic\\images\\ISIC_HF_00487.jpg",
+        "perception_confidence": 0.9611522361216827,
+        "ensemble_variance": 0.00041452606092207134,
+        "field_coverage_pct": 7.056427001953125,
+        "n_active_tiles": 5,
+        "gt_dice": 0.21415017622614022,
+        "block_reasons": [
+          "tail_risk"
+        ]
+      },
+      {
+        "image": "G:\\Robotic Surgery\\compute\\data\\public\\isic\\images\\ISIC_HF_00488.jpg",
+        "perception_confidence": 0.9380999288155685,
+        "ensemble_variance": 0.0020515331998467445,
+        "field_coverage_pct": 9.247589111328125,
+        "n_active_tiles": 7,
+        "gt_dice": 0.3524654475420223,
+        "block_reasons": [
+          "tail_risk"
+        ]
+      },
+      {
+        "image": "G:\\Robotic Surgery\\compute\\data\\public\\isic\\images\\ISIC_HF_00491.jpg",
+        "perception_confidence": 0.9863265365495879,
+        "ensemble_variance": 0.0010189838940277696,
+        "field_coverage_pct": 8.35113525390625,
+        "n_active_tiles": 6,
+        "gt_dice": 0.1788980367529095,
+        "block_reasons": [
+          "tail_risk"
+        ]
+      },
+      {
+        "image": "G:\\Robotic Surgery\\compute\\data\\public\\isic\\images\\ISIC_HF_00492.jpg",
+        "perception_confidence": 1.0,
+        "ensemble_variance": 0.0007794119883328676,
+        "field_coverage_pct": 0.0,
+        "n_active_tiles": 0,
+        "gt_dice": 8.11359026303338e-11,
+        "block_reasons": [
+          "empty_conservative_field"
+        ]
+      },
+      {
+        "image": "G:\\Robotic Surgery\\compute\\data\\public\\isic\\images\\ISIC_HF_00495.jpg",
+        "perception_confidence": 1.0,
+        "ensemble_variance": 0.0003665504918899387,
+        "field_coverage_pct": 0.2086639404296875,
+        "n_active_tiles": 1,
+        "gt_dice": 0.06561002585909756,
+        "block_reasons": [
+          "tail_risk"
+        ]
+      },
+      {
+        "image": "G:\\Robotic Surgery\\compute\\data\\public\\isic\\images\\ISIC_HF_00496.jpg",
+        "perception_confidence": 1.0,
+        "ensemble_variance": 0.0006019237916916609,
+        "field_coverage_pct": 0.0,
+        "n_active_tiles": 0,
+        "gt_dice": 6.998390369725075e-11,
+        "block_reasons": [
+          "empty_conservative_field"
+        ]
+      },
+      {
+        "image": "G:\\Robotic Surgery\\compute\\data\\public\\isic\\images\\ISIC_HF_00498.jpg",
+        "perception_confidence": 1.0,
+        "ensemble_variance": 0.009400212205946445,
+        "field_coverage_pct": 1.3889312744140625,
+        "n_active_tiles": 1,
+        "gt_dice": 0.3656723913143682,
+        "block_reasons": [
+          "tail_risk"
+        ]
+      },
+      {
+        "image": "G:\\Robotic Surgery\\compute\\data\\public\\isic\\images\\ISIC_HF_00499.jpg",
+        "perception_confidence": 1.0,
+        "ensemble_variance": 0.0006609452539123595,
+        "field_coverage_pct": 0.85906982421875,
+        "n_active_tiles": 1,
+        "gt_dice": 0.3693392389614626,
+        "block_reasons": [
+          "tail_risk"
+        ]
+      }
+    ],
+    "thresholds": {
+      "confidence_threshold": 0.85,
+      "variance_threshold": 0.02,
+      "tail_risk_threshold": 0.05
+    },
+    "legacy_blocked_reason_low_confidence": 0
+  },
+  "clinical_operating_mode": {
+    "mode_id": "clinical_v1",
+    "mandatory_deferral": true,
+    "confidence_threshold": 0.85,
+    "variance_threshold": 0.02,
+    "tail_risk_threshold": 0.05,
+    "p95_hd95_limit_mm": 1.0,
+    "under_seg_limit": 0.03,
+    "refine_backend": "medsam",
+    "training_mask_policy": "expert_isic_only",
+    "target_authorization_band": [
+      0.75,
+      0.8
+    ],
+    "authorized_subset_metrics": {
+      "n": 453,
+      "authorization_rate": 0.906,
+      "mean_dice": 0.9243286205969635,
+      "mean_hd95_mm": 0.4369884032686574,
+      "p95_hd95_mm": 1.516857699551894,
+      "p99_hd95_mm": 3.6292257321821744,
+      "mean_under_seg": 0.08238897746450508,
+      "mean_assd_mm": 0.06330296843808379,
+      "meets_p95": false,
+      "meets_under_seg": false
+    },
+    "full_cohort_metrics": {
+      "mean_dice": 0.8963955436944961,
+      "mean_hd95_mm": 1.0018327566919474,
+      "p95_hd95_mm": 3.824552680258543,
+      "mean_under_seg": 0.08121120233165485,
+      "mean_assd_mm": 0.17494528177617513
+    },
+    "deferral_rationale": "High tail-risk lesions correlate with p95 HD95 failures in cohort analysis. Mandatory deferral implements risk-coverage control: trade throughput for bounded worst-case boundary error on treated cases.",
+    "expert_mask_rationale": "ISIC 2018 expert segmentations replace GrabCut pseudo-labels for training to remove systematic under-segmentation bias from weak supervision.",
+    "generated_at": "2026-06-19T04:52:46.138456+00:00"
+  },
+  "readiness": {
+    "generated_at": "2026-06-19T04:55:13.318744+00:00",
+    "project": "DERMA-SERVO",
+    "phase": "preclinical_readiness",
+    "active_model": "nnu_net",
+    "perception": {
+      "holdout_dice_500": 0.8910121995806694,
+      "holdout_iou_500": 0.8191608407779302,
+      "mean_hd95_mm": 0.5020839245273533,
+      "p95_hd95_mm": 2.4973730368032467,
+      "mean_assd_mm": 0.07640047683590181,
+      "mean_under_segmentation_rate": 0.08865741956039667,
+      "cohort_authorization_rate": 0.946,
+      "conservative_margin_mm": 2.7,
+      "adaptive_margin_enabled": true,
+      "fixed_auth_rate": 0.864,
+      "adaptive_auth_rate": 0.946,
+      "checkpoint_exists": true,
+      "nnu_checkpoint_exists": true,
+      "torchscript_exists": true,
+      "nnu_torchscript_exists": true
+    },
+    "gate": {
+      "use_ensemble_gate": true,
+      "variance_threshold": 0.02,
+      "blocked_breakdown": {
+        "low_confidence": 24,
+        "high_variance": 0,
+        "empty_conservative_field": 0,
+        "both_conf_and_variance": 3
+      },
+      "recommended_operating_point": null
+    },
+    "calibration": {
+      "field_of_view_mm": 20.0,
+      "image_size_px": 256,
+      "working_distance_mm": 150.0,
+      "pixels_per_mm": 12.8,
+      "registration_error_mm": 0.5,
+      "source": "measured",
+      "resolved_pixels_per_mm": 12.8,
+      "mm_per_pixel": 0.078125
+    },
+    "safety": {
+      "p0_pass": true,
+      "motion_stress_pass": true,
+      "p1_bench_pass": true,
+      "fire_during_high_motion": 0
+    },
+    "dosimetry_phantom": {
+      "p6_phantom_sample_pass": true,
+      "p8_phantom_boundary_pass": true,
+      "p11_phantom_campaign_pass": true,
+      "p11_mean_boundary_hd95_mm": 0.3492872929252238,
+      "p11_boundary_pass_rate": 1.0
+    },
+    "data_assets": {
+      "isic_real_masks": 500,
+      "ham_cached_masks": 1000,
+      "ham_images": 1000
+    },
+    "hardware": {
+      "backend_configured": "sim",
+      "ur_ready": true
+    },
+    "phase_pass_history": {
+      "p4": true,
+      "p6": true,
+      "p8": true,
+      "p10": true,
+      "p11": true,
+      "p15_clinical": null
+    },
+    "clinical_operating_mode": {
+      "mode_id": "clinical_v1",
+      "mandatory_deferral": true,
+      "confidence_threshold": 0.85,
+      "variance_threshold": 0.02,
+      "tail_risk_threshold": 0.05,
+      "p95_hd95_limit_mm": 1.0,
+      "under_seg_limit": 0.03,
+      "refine_backend": "medsam",
+      "training_mask_policy": "expert_isic_only",
+      "target_authorization_band": [
+        0.75,
+        0.8
+      ],
+      "authorized_subset_metrics": {
+        "n": 453,
+        "authorization_rate": 0.906,
+        "mean_dice": 0.9243286205969635,
+        "mean_hd95_mm": 0.4369884032686574,
+        "p95_hd95_mm": 1.516857699551894,
+        "p99_hd95_mm": 3.6292257321821744,
+        "mean_under_seg": 0.08238897746450508,
+        "mean_assd_mm": 0.06330296843808379,
+        "meets_p95": false,
+        "meets_under_seg": false
+      },
+      "full_cohort_metrics": {
+        "mean_dice": 0.8963955436944961,
+        "mean_hd95_mm": 1.0018327566919474,
+        "p95_hd95_mm": 3.824552680258543,
+        "mean_under_seg": 0.08121120233165485,
+        "mean_assd_mm": 0.17494528177617513
+      },
+      "deferral_rationale": "High tail-risk lesions correlate with p95 HD95 failures in cohort analysis. Mandatory deferral implements risk-coverage control: trade throughput for bounded worst-case boundary error on treated cases.",
+      "expert_mask_rationale": "ISIC 2018 expert segmentations replace GrabCut pseudo-labels for training to remove systematic under-segmentation bias from weak supervision.",
+      "generated_at": "2026-06-19T04:52:46.138456+00:00"
+    },
+    "authorized_subset": {},
+    "preclinical_ready": true
+  },
+  "acceptance": {
+    "clinical_tail_threshold": 0.05,
+    "authorized_p95_hd95_mm": 1.516857699551894,
+    "authorized_p99_hd95_mm": 3.6292257321821744,
+    "authorized_under_seg": 0.08238897746450508,
+    "authorization_rate": 0.906,
+    "meets_p95": false,
+    "meets_under_seg": false,
+    "training_mask_policy": "expert_isic_only"
+  },
+  "overall_pass": false
+}

@@ -1,0 +1,232 @@
+project:
+  name: DERMA-SERVO
+  version: 0.1.0
+
+paths:
+  data_root: data
+  public: data/public
+  synthetic: data/synthetic
+  outputs: outputs
+  models: models
+
+dosimetry:
+  nominal_standoff_mm: 150.0
+  standoff_tolerance_mm: 0.5
+  incidence_tolerance_deg: 5.0
+  fluence_tolerance_pct: 10.0
+  coverage_cv_target_pct: 10.0
+  rayleigh_range_mm: 2.0
+  nominal_spot_area_mm2: 0.25
+
+tiling:
+  min_tile_mm: 8.0
+  max_tile_mm: 25.0
+  seam_overlap_mm: 3.0
+  curvature_scale: 0.5
+
+safety:
+  beam_off_ms: 20.0
+  estop_beam_off_ms: 50.0
+  perception_confidence_threshold: 0.85
+
+downloads:
+  isic:
+    enabled: true
+    max_images: 500
+    hf_masks: 500
+    api_base: https://api.isic-archive.com/api/v2
+  ham10000:
+    enabled: true
+    sample_images: 1000
+    metadata_url: https://dataverse.harvard.edu/api/access/datafile/4325755
+  dermamnist:
+    enabled: true
+  fitzpatrick17k:
+    enabled: true
+    max_images: 100
+    use_cleanpatrick_fallback: true
+    csv_url: https://raw.githubusercontent.com/mattgroh/fitzpatrick17k/main/fitzpatrick17k.csv
+  celeba_mask_hq:
+    enabled: false
+    gdrive_file_id: 1ebSREBFkyr1SraTDvYDiP7NqSPPjeU82
+
+p0_acceptance:
+  fluence_cv_max_pct: 10.0
+  seam_stripe_score_max: 0.15
+  standoff_rms_max_mm: 0.5
+  incidence_mean_max_deg: 5.0
+
+training:
+  synthetic_samples: 128
+  epochs: 4
+  batch_size: 32
+  val_split: 0.15
+  device: cuda
+  num_workers: 0
+
+hardware:
+  # sim | ur — set to ur when cobot is on-network; run scripts/run_ur_connectivity_test.py first
+  backend: sim
+  ur_ip: 192.168.0.10
+  nominal_standoff_mm: 150.0
+  ur_speed_mm_s: 50.0
+
+p6:
+  precache_remaining: 500
+  refine_epochs: 4
+  cohort_size: 500
+  phantom_on_authorized_sample: 10
+
+telemetry:
+  pulses_per_tile: 32
+  patient_motion_amplitude_mm: 0.2
+
+calibration:
+  field_of_view_mm: 20.0
+  image_size_px: 256
+  hd95_budget_mm: 2.0
+  registration_error_mm: 0.5
+  motion_budget_mm: 0.2
+  adaptive_margin: true
+  min_post_erosion_diameter_mm: 4.0
+  file: data/calibration/camera_calibration.json
+
+uncertainty:
+  ensemble_size: 4
+  confidence_threshold: 0.85
+  variance_threshold: 0.02
+  use_ensemble_gate: true
+  mandatory_tail_deferral: true
+  tail_risk_threshold: 0.05
+  failure_risk_threshold: 0.42
+  failure_gate_model: failure_gate.pkl
+
+perception:
+  model_type: nnu_net_precision
+  use_sam2: false
+  refine_backend: medsam
+  medsam_checkpoint: medsam_expert_best.pt
+  nnu_checkpoint: segmentation_expert_best.pt
+  sam2_model_id: facebook/sam2.1-hiera-tiny
+  nnu_epochs: 8
+  nnu_batch_size: 16
+
+p8:
+  eval_cohort: 500
+  phantom_boundary: true
+
+p10:
+  eval_cohort: 500
+  phantom_boundary: true
+  operator_phantom: false
+  margin_compare: true
+
+p11:
+  phantom_campaign_size: 15
+  boundary_hd95_max_mm: 3.0
+  min_boundary_pass_rate: 0.8
+
+p12:
+  image_size_px: 512
+  epochs: 12
+  batch_size: 8
+  checkerboard_square_mm: 10.0
+  synthetic_square_px: 128
+  hand_eye_poses: 8
+  p95_hd95_limit_mm: 1.0
+  under_seg_limit: 0.03
+  tail_risk_threshold: 0.35
+
+p13:
+  use_sam2: true
+  sam2_model_id: facebook/sam2.1-hiera-tiny
+  cohort_size: 500
+  p95_hd95_limit_mm: 1.0
+  under_seg_limit: 0.03
+  min_auth_rate: 0.85
+  calibrate_tail_gate: true
+  tail_risk_threshold: 0.12
+  confidence_threshold: 0.85
+  variance_threshold: 0.02
+
+p14:
+  sam_base_checkpoint: sam_vit_b_01ec64.pth
+  epochs: 4
+  batch_size: 2
+  img_size: 1024
+  train_image_encoder: false
+  max_train_samples: 800
+  cohort_size: 500
+  refine_backend: medsam
+  p95_hd95_limit_mm: 1.0
+  under_seg_limit: 0.03
+  min_auth_rate: 0.85
+  calibrate_tail_gate: true
+  confidence_threshold: 0.85
+  variance_threshold: 0.02
+
+p15:
+  rationale:
+    expert_masks: "ISIC 2018 clinician segmentations replace GrabCut pseudo-labels"
+    deferral: "Selective prediction at 75-80% auth bounds p95 HD95 on treated cases"
+    clinical_mode: "Mandatory multi-gate AND deferral; metrics conditional on authorized subset"
+  nnu_epochs: 4
+  nnu_batch_size: 8
+  medsam_epochs: 3
+  medsam_batch_size: 2
+  medsam_img_size: 1024
+  sam_base_checkpoint: sam_vit_b_01ec64.pth
+  cohort_size: 500
+  target_auth_min: 0.75
+  target_auth_max: 0.80
+  p95_hd95_limit_mm: 1.0
+  under_seg_limit: 0.03
+  confidence_threshold: 0.85
+  variance_threshold: 0.02
+  initial_tail_threshold: 0.12
+
+clinical_operating_mode:
+  mandatory_deferral: true
+  refine_backend: medsam
+  medsam_checkpoint: medsam_expert_best.pt
+  nnu_checkpoint: segmentation_expert_best.pt
+  training_mask_policy: expert_isic_only
+  target_authorization_band: [0.75, 0.80]
+
+p16:
+  rationale:
+    failure_gate: "Logistic regression on runtime features predicts boundary failure before firing"
+    selective_prediction: "Defer high failure-risk cases to raise authorized mean Dice toward 0.95"
+    oof_calibration: "Cross-validated OOF risks for unbiased threshold sweep; final model for deployment"
+  cohort_size: 500
+  cv_folds: 5
+  confidence_threshold: 0.85
+  variance_threshold: 0.02
+  tail_risk_threshold: 0.05
+  target_mean_dice: 0.95
+  target_auth_min: 0.60
+  p95_hd95_limit_mm: 1.0
+  under_seg_limit: 0.03
+  failure_gate_model: failure_gate.pkl
+  failure_grid: null
+
+p17:
+  rationale:
+    hardware_validation: "Real checkerboard + UR poses replace synthetic calibration for lab deployment"
+    phantom_delivery: "P16 clinical gates on hardware path with fluence + boundary QA"
+    physical_tattoo: "Post-treatment phantom photos measure delivered vs planned boundary"
+  checkerboard_dir: data/calibration/checkerboard_images
+  hand_eye_manifest: data/calibration/hand_eye_manifest.json
+  checkerboard_square_mm: 10.0
+  working_distance_mm: 150.0
+  image_size_px: 512
+  hand_eye_poses: 8
+  max_sessions: 10
+  confidence_threshold: 0.85
+  variance_threshold: 0.02
+  tail_risk_threshold: 0.05
+  failure_risk_threshold: 0.42
+  boundary_hd95_max_mm: 3.0
+  min_boundary_pass_rate: 0.7
+  min_physical_pass_rate: 0.7
+  sim_phantom_fallback: true

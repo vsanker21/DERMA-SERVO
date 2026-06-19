@@ -1,0 +1,22 @@
+{
+  "repo": "https://github.com/vsanker21/DERMA-SERVO",
+  "checkpoints": [
+    "segmentation_precision_best.pt",
+    "segmentation_expert_best.pt",
+    "medsam_expert_best.pt",
+    "failure_gate.pkl"
+  ],
+  "excluded_scripts": [
+    "build_manuscript.py",
+    "manuscript_figures.py",
+    "publish_github_release.py"
+  ],
+  "benchmark_outputs": [
+    "outputs/p12/p12_report.json",
+    "outputs/p15/p15_report.json",
+    "outputs/p15/hybrid_per_case.json",
+    "outputs/p16/p16_report.json",
+    "outputs/p16/failure_deferral_sweep.json",
+    "outputs/p17/p17_report.json"
+  ]
+}

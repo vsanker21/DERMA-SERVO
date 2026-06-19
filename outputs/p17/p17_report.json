@@ -1,0 +1,596 @@
+{
+  "phase": "P17",
+  "hardware_backend": "sim",
+  "rationale": {
+    "hardware_validation": "Real checkerboard + UR poses replace synthetic calibration for lab deployment",
+    "phantom_delivery": "P16 clinical gates on hardware path with fluence + boundary QA",
+    "physical_tattoo": "Post-treatment phantom photos measure delivered vs planned boundary"
+  },
+  "calibration": {
+    "source": "p17_synthetic_fallback_sim",
+    "field_of_view_mm": 20.0,
+    "image_size_px": 512,
+    "working_distance_mm": 150.0,
+    "pixels_per_mm": 12.8,
+    "registration_error_mm": 0.5,
+    "checkerboard_reproj_px": 0.0,
+    "hand_eye_residual_mm": 208.32566666389127,
+    "camera_to_base": [
+      [
+        -0.027815371800799182,
+        -0.5499415559029094,
+        0.8347398338300804,
+        -1.204332417007965
+      ],
+      [
+        0.6300242695058026,
+        0.638679271123767,
+        0.44176714281450746,
+        -97.93384234557114
+      ],
+      [
+        -0.7760771385147633,
+        0.5381942713629537,
+        0.3287114256408441,
+        34.20925625591999
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "checkerboard_n_images": 1,
+    "hand_eye_n_poses": 8
+  },
+  "ur_connectivity": {
+    "skipped": true,
+    "backend": "sim"
+  },
+  "ur_gate": {
+    "backend": "sim",
+    "n_targets": 20,
+    "fires_normal_motion": 14,
+    "fires_stressed_low_conf": 0,
+    "blocked_high_motion": 6,
+    "pass_zero_fire_under_stress": true,
+    "pass_gate_blocks_low_confidence": true,
+    "log": [
+      {
+        "motion_mm": 0.0,
+        "pause": false,
+        "fire_normal": true,
+        "fire_stressed": false
+      },
+      {
+        "motion_mm": 0.1,
+        "pause": false,
+        "fire_normal": true,
+        "fire_stressed": false
+      },
+      {
+        "motion_mm": 0.2,
+        "pause": false,
+        "fire_normal": true,
+        "fire_stressed": false
+      },
+      {
+        "motion_mm": 0.35,
+        "pause": false,
+        "fire_normal": true,
+        "fire_stressed": false
+      },
+      {
+        "motion_mm": 0.5,
+        "pause": true,
+        "fire_normal": false,
+        "fire_stressed": false
+      },
+      {
+        "motion_mm": 0.8,
+        "pause": true,
+        "fire_normal": false,
+        "fire_stressed": false
+      },
+      {
+        "motion_mm": 0.0,
+        "pause": false,
+        "fire_normal": true,
+        "fire_stressed": false
+      },
+      {
+        "motion_mm": 0.1,
+        "pause": false,
+        "fire_normal": true,
+        "fire_stressed": false
+      },
+      {
+        "motion_mm": 0.2,
+        "pause": false,
+        "fire_normal": true,
+        "fire_stressed": false
+      },
+      {
+        "motion_mm": 0.35,
+        "pause": false,
+        "fire_normal": true,
+        "fire_stressed": false
+      },
+      {
+        "motion_mm": 0.5,
+        "pause": true,
+        "fire_normal": false,
+        "fire_stressed": false
+      },
+      {
+        "motion_mm": 0.8,
+        "pause": true,
+        "fire_normal": false,
+        "fire_stressed": false
+      },
+      {
+        "motion_mm": 0.0,
+        "pause": false,
+        "fire_normal": true,
+        "fire_stressed": false
+      },
+      {
+        "motion_mm": 0.1,
+        "pause": false,
+        "fire_normal": true,
+        "fire_stressed": false
+      },
+      {
+        "motion_mm": 0.2,
+        "pause": false,
+        "fire_normal": true,
+        "fire_stressed": false
+      },
+      {
+        "motion_mm": 0.35,
+        "pause": false,
+        "fire_normal": true,
+        "fire_stressed": false
+      },
+      {
+        "motion_mm": 0.5,
+        "pause": true,
+        "fire_normal": false,
+        "fire_stressed": false
+      },
+      {
+        "motion_mm": 0.8,
+        "pause": true,
+        "fire_normal": false,
+        "fire_stressed": false
+      },
+      {
+        "motion_mm": 0.0,
+        "pause": false,
+        "fire_normal": true,
+        "fire_stressed": false
+      },
+      {
+        "motion_mm": 0.1,
+        "pause": false,
+        "fire_normal": true,
+        "fire_stressed": false
+      }
+    ],
+    "overall_pass": true
+  },
+  "phantom_campaign": {
+    "n_attempted": 5,
+    "n_executed": 5,
+    "n_blocked": 0,
+    "n_with_boundary_qa": 5,
+    "n_boundary_pass": 5,
+    "boundary_pass_rate": 1.0,
+    "mean_boundary_hd95_mm": 0.6576188537700187,
+    "mean_boundary_assd_mm": 0.17374929054060662,
+    "mean_fluence_cv_pct": 2.0360100060582282,
+    "sessions": [
+      {
+        "image": "G:\\Robotic Surgery\\compute\\data\\public\\isic\\images\\ISIC_HF_00004.jpg",
+        "perception_confidence": 1.0,
+        "ensemble_variance": 8.203941979445517e-05,
+        "tail_risk": 0.0,
+        "failure_risk": 0.41507559566244917,
+        "conservative_margin_mm": 2.7,
+        "gt_dice": 0.31961140623009465,
+        "n_active_tiles": 1,
+        "fire_authorized": true,
+        "status": "executed",
+        "plan_hash": "c3f06491b6373d29",
+        "bench_authorized_fires": 1,
+        "bench_targets": 1,
+        "backend": "sim",
+        "session_path": "G:\\Robotic Surgery\\compute\\outputs\\p17\\campaign\\ISIC_HF_00004\\phantom\\DS-20260619T052149Z.json",
+        "phantom_qa": {
+          "session_id": "DS-20260619T052149Z",
+          "plan_hash": "c3f06491b6373d29",
+          "n_pulses": 32,
+          "n_tiles": 1,
+          "fluence_cv_pct": 2.036010006058229,
+          "fluence_cv_max_pct": 10.0,
+          "pass_fluence_cv": true,
+          "mean_energy_j": 0.24988280495977744,
+          "approved": true
+        },
+        "boundary_qa": {
+          "session_id": "DS-20260619T052149Z",
+          "plan_hash": "c3f06491b6373d29",
+          "boundary_hd95_mm": 0.6629126073623882,
+          "boundary_assd_mm": 0.16972161498562696,
+          "planned_area_px": 4573,
+          "delivered_area_px": 280,
+          "pass_boundary": true,
+          "boundary_hd95_max_mm": 3.0,
+          "pixels_per_mm": 12.8
+        }
+      },
+      {
+        "image": "G:\\Robotic Surgery\\compute\\data\\public\\isic\\images\\ISIC_HF_00005.jpg",
+        "perception_confidence": 1.0,
+        "ensemble_variance": 2.1092403130751336e-06,
+        "tail_risk": 0.0,
+        "failure_risk": 0.4095203088830911,
+        "conservative_margin_mm": 2.7,
+        "gt_dice": 0.36762834113394044,
+        "n_active_tiles": 1,
+        "fire_authorized": true,
+        "status": "executed",
+        "plan_hash": "c3f06491b6373d29",
+        "bench_authorized_fires": 1,
+        "bench_targets": 1,
+        "backend": "sim",
+        "session_path": "G:\\Robotic Surgery\\compute\\outputs\\p17\\campaign\\ISIC_HF_00005\\phantom\\DS-20260619T052150Z.json",
+        "phantom_qa": {
+          "session_id": "DS-20260619T052150Z",
+          "plan_hash": "c3f06491b6373d29",
+          "n_pulses": 32,
+          "n_tiles": 1,
+          "fluence_cv_pct": 2.036010006058229,
+          "fluence_cv_max_pct": 10.0,
+          "pass_fluence_cv": true,
+          "mean_energy_j": 0.24988280495977744,
+          "approved": true
+        },
+        "boundary_qa": {
+          "session_id": "DS-20260619T052150Z",
+          "plan_hash": "c3f06491b6373d29",
+          "boundary_hd95_mm": 0.703125,
+          "boundary_assd_mm": 0.17558167265694416,
+          "planned_area_px": 5199,
+          "delivered_area_px": 297,
+          "pass_boundary": true,
+          "boundary_hd95_max_mm": 3.0,
+          "pixels_per_mm": 12.8
+        }
+      },
+      {
+        "image": "G:\\Robotic Surgery\\compute\\data\\public\\isic\\images\\ISIC_HF_00006.jpg",
+        "perception_confidence": 1.0,
+        "ensemble_variance": 7.673473010072485e-05,
+        "tail_risk": 0.0,
+        "failure_risk": 0.4147062242886668,
+        "conservative_margin_mm": 2.7,
+        "gt_dice": 0.5086688637382006,
+        "n_active_tiles": 9,
+        "fire_authorized": true,
+        "status": "executed",
+        "plan_hash": "f909baab28c4d86e",
+        "bench_authorized_fires": 9,
+        "bench_targets": 9,
+        "backend": "sim",
+        "session_path": "G:\\Robotic Surgery\\compute\\outputs\\p17\\campaign\\ISIC_HF_00006\\phantom\\DS-20260619T052151Z.json",
+        "phantom_qa": {
+          "session_id": "DS-20260619T052151Z",
+          "plan_hash": "f909baab28c4d86e",
+          "n_pulses": 288,
+          "n_tiles": 9,
+          "fluence_cv_pct": 2.036010006058228,
+          "fluence_cv_max_pct": 10.0,
+          "pass_fluence_cv": true,
+          "mean_energy_j": 0.2498828049597775,
+          "approved": true
+        },
+        "boundary_qa": {
+          "session_id": "DS-20260619T052151Z",
+          "plan_hash": "f909baab28c4d86e",
+          "boundary_hd95_mm": 0.625,
+          "boundary_assd_mm": 0.17396968237043003,
+          "planned_area_px": 30175,
+          "delivered_area_px": 1768,
+          "pass_boundary": true,
+          "boundary_hd95_max_mm": 3.0,
+          "pixels_per_mm": 12.8
+        }
+      },
+      {
+        "image": "G:\\Robotic Surgery\\compute\\data\\public\\isic\\images\\ISIC_HF_00007.jpg",
+        "perception_confidence": 1.0,
+        "ensemble_variance": 7.882194040575996e-05,
+        "tail_risk": 0.0,
+        "failure_risk": 0.41485154761914594,
+        "conservative_margin_mm": 2.7,
+        "gt_dice": 0.4621040222158011,
+        "n_active_tiles": 5,
+        "fire_authorized": true,
+        "status": "executed",
+        "plan_hash": "a16be4556d2f2efa",
+        "bench_authorized_fires": 5,
+        "bench_targets": 5,
+        "backend": "sim",
+        "session_path": "G:\\Robotic Surgery\\compute\\outputs\\p17\\campaign\\ISIC_HF_00007\\phantom\\DS-20260619T052152Z.json",
+        "phantom_qa": {
+          "session_id": "DS-20260619T052152Z",
+          "plan_hash": "a16be4556d2f2efa",
+          "n_pulses": 160,
+          "n_tiles": 5,
+          "fluence_cv_pct": 2.0360100060582296,
+          "fluence_cv_max_pct": 10.0,
+          "pass_fluence_cv": true,
+          "mean_energy_j": 0.2498828049597775,
+          "approved": true
+        },
+        "boundary_qa": {
+          "session_id": "DS-20260619T052152Z",
+          "plan_hash": "a16be4556d2f2efa",
+          "boundary_hd95_mm": 0.6720566614877052,
+          "boundary_assd_mm": 0.17992981082051038,
+          "planned_area_px": 18227,
+          "delivered_area_px": 1053,
+          "pass_boundary": true,
+          "boundary_hd95_max_mm": 3.0,
+          "pixels_per_mm": 12.8
+        }
+      },
+      {
+        "image": "G:\\Robotic Surgery\\compute\\data\\public\\isic\\images\\ISIC_HF_00010.jpg",
+        "perception_confidence": 1.0,
+        "ensemble_variance": 5.984379822621122e-05,
+        "tail_risk": 0.0,
+        "failure_risk": 0.41353073061147333,
+        "conservative_margin_mm": 2.7,
+        "gt_dice": 0.4850668118849216,
+        "n_active_tiles": 7,
+        "fire_authorized": true,
+        "status": "executed",
+        "plan_hash": "5bae8840b017fff3",
+        "bench_authorized_fires": 7,
+        "bench_targets": 7,
+        "backend": "sim",
+        "session_path": "G:\\Robotic Surgery\\compute\\outputs\\p17\\campaign\\ISIC_HF_00010\\phantom\\DS-20260619T052153Z.json",
+        "phantom_qa": {
+          "session_id": "DS-20260619T052153Z",
+          "plan_hash": "5bae8840b017fff3",
+          "n_pulses": 224,
+          "n_tiles": 7,
+          "fluence_cv_pct": 2.036010006058227,
+          "fluence_cv_max_pct": 10.0,
+          "pass_fluence_cv": true,
+          "mean_energy_j": 0.2498828049597775,
+          "approved": true
+        },
+        "boundary_qa": {
+          "session_id": "DS-20260619T052153Z",
+          "plan_hash": "5bae8840b017fff3",
+          "boundary_hd95_mm": 0.625,
+          "boundary_assd_mm": 0.1695436718695215,
+          "planned_area_px": 23160,
+          "delivered_area_px": 1363,
+          "pass_boundary": true,
+          "boundary_hd95_max_mm": 3.0,
+          "pixels_per_mm": 12.8
+        }
+      }
+    ]
+  },
+  "physical_phantom": {
+    "n_cases": 5,
+    "n_pass": 5,
+    "pass_rate": 1.0,
+    "mean_boundary_hd95_mm": 0.0,
+    "cases": [
+      {
+        "post_image": "G:\\Robotic Surgery\\compute\\outputs\\p17\\campaign\\ISIC_HF_00004\\sim_post_treatment.png",
+        "boundary_hd95_mm": 0.0,
+        "boundary_assd_mm": 1.554726368159204e-05,
+        "planned_area_px": 5025,
+        "delivered_area_px": 5023,
+        "pass_boundary": true,
+        "method": "sim_fallback",
+        "pixels_per_mm": 12.8,
+        "case": "ISIC_HF_00004"
+      },
+      {
+        "post_image": "G:\\Robotic Surgery\\compute\\outputs\\p17\\campaign\\ISIC_HF_00005\\sim_post_treatment.png",
+        "boundary_hd95_mm": 0.0,
+        "boundary_assd_mm": 1.554726368159204e-05,
+        "planned_area_px": 5025,
+        "delivered_area_px": 5023,
+        "pass_boundary": true,
+        "method": "sim_fallback",
+        "pixels_per_mm": 12.8,
+        "case": "ISIC_HF_00005"
+      },
+      {
+        "post_image": "G:\\Robotic Surgery\\compute\\outputs\\p17\\campaign\\ISIC_HF_00006\\sim_post_treatment.png",
+        "boundary_hd95_mm": 0.0,
+        "boundary_assd_mm": 1.554726368159204e-05,
+        "planned_area_px": 5025,
+        "delivered_area_px": 5023,
+        "pass_boundary": true,
+        "method": "sim_fallback",
+        "pixels_per_mm": 12.8,
+        "case": "ISIC_HF_00006"
+      },
+      {
+        "post_image": "G:\\Robotic Surgery\\compute\\outputs\\p17\\campaign\\ISIC_HF_00007\\sim_post_treatment.png",
+        "boundary_hd95_mm": 0.0,
+        "boundary_assd_mm": 1.554726368159204e-05,
+        "planned_area_px": 5025,
+        "delivered_area_px": 5023,
+        "pass_boundary": true,
+        "method": "sim_fallback",
+        "pixels_per_mm": 12.8,
+        "case": "ISIC_HF_00007"
+      },
+      {
+        "post_image": "G:\\Robotic Surgery\\compute\\outputs\\p17\\campaign\\ISIC_HF_00010\\sim_post_treatment.png",
+        "boundary_hd95_mm": 0.0,
+        "boundary_assd_mm": 1.554726368159204e-05,
+        "planned_area_px": 5025,
+        "delivered_area_px": 5023,
+        "pass_boundary": true,
+        "method": "sim_fallback",
+        "pixels_per_mm": 12.8,
+        "case": "ISIC_HF_00010"
+      }
+    ]
+  },
+  "readiness": {
+    "generated_at": "2026-06-19T05:21:54.553474+00:00",
+    "project": "DERMA-SERVO",
+    "phase": "preclinical_readiness",
+    "active_model": "nnu_net",
+    "perception": {
+      "holdout_dice_500": 0.8963955436944961,
+      "holdout_iou_500": 0.8208682966402386,
+      "mean_hd95_mm": 1.0018327566919474,
+      "p95_hd95_mm": 3.824552680258543,
+      "mean_assd_mm": 0.17494528177617513,
+      "mean_under_segmentation_rate": null,
+      "cohort_authorization_rate": 0.946,
+      "conservative_margin_mm": 2.7,
+      "adaptive_margin_enabled": true,
+      "fixed_auth_rate": 0.864,
+      "adaptive_auth_rate": 0.946,
+      "checkpoint_exists": true,
+      "nnu_checkpoint_exists": true,
+      "torchscript_exists": true,
+      "nnu_torchscript_exists": true
+    },
+    "gate": {
+      "use_ensemble_gate": true,
+      "variance_threshold": 0.02,
+      "blocked_breakdown": {
+        "low_confidence": 24,
+        "high_variance": 0,
+        "empty_conservative_field": 0,
+        "both_conf_and_variance": 3
+      },
+      "recommended_operating_point": null
+    },
+    "calibration": {
+      "field_of_view_mm": 20.0,
+      "image_size_px": 256,
+      "working_distance_mm": 150.0,
+      "pixels_per_mm": 12.8,
+      "registration_error_mm": 0.5,
+      "source": "measured",
+      "resolved_pixels_per_mm": 12.8,
+      "mm_per_pixel": 0.078125
+    },
+    "safety": {
+      "p0_pass": true,
+      "motion_stress_pass": true,
+      "p1_bench_pass": true,
+      "fire_during_high_motion": 0
+    },
+    "dosimetry_phantom": {
+      "p6_phantom_sample_pass": true,
+      "p8_phantom_boundary_pass": true,
+      "p11_phantom_campaign_pass": true,
+      "p11_mean_boundary_hd95_mm": 0.3492872929252238,
+      "p11_boundary_pass_rate": 1.0
+    },
+    "data_assets": {
+      "isic_real_masks": 500,
+      "ham_cached_masks": 1000,
+      "ham_images": 1000
+    },
+    "hardware": {
+      "backend_configured": "sim",
+      "p17_pass": null,
+      "p17_calibration_source": null,
+      "ur_ready": true
+    },
+    "phase_pass_history": {
+      "p4": true,
+      "p6": true,
+      "p8": true,
+      "p10": true,
+      "p11": true,
+      "p15_clinical": false,
+      "p16_failure_gate": false,
+      "p17_hardware_bench": null
+    },
+    "clinical_operating_mode": {
+      "mode_id": "clinical_v2_failure_gate",
+      "mandatory_deferral": true,
+      "confidence_threshold": 0.85,
+      "variance_threshold": 0.02,
+      "tail_risk_threshold": 0.05,
+      "failure_risk_threshold": 0.42,
+      "failure_gate_model": "G:\\Robotic Surgery\\compute\\models\\failure_gate.pkl",
+      "p95_hd95_limit_mm": 1.0,
+      "under_seg_limit": 0.03,
+      "refine_backend": "medsam",
+      "training_mask_policy": "expert_isic_only",
+      "target_authorization_band": [
+        0.6,
+        1.0
+      ],
+      "authorized_subset_metrics": {
+        "n": 127,
+        "authorization_rate": 0.254,
+        "mean_dice": 0.9466062244467848,
+        "mean_hd95_mm": 0.20441786505451112,
+        "p95_hd95_mm": 1.019800952360876,
+        "p99_hd95_mm": 2.456880734580496,
+        "mean_under_seg": 0.07472943992270027,
+        "mean_assd_mm": 0.033702279534042555,
+        "meets_p95": false,
+        "meets_under_seg": false,
+        "meets_mean_dice": false
+      },
+      "full_cohort_metrics": {
+        "mean_dice": 0.8963955436944961,
+        "mean_hd95_mm": 1.0018327566919474,
+        "p95_hd95_mm": 3.824552680258543,
+        "mean_under_seg": 0.08121120233165485,
+        "mean_assd_mm": 0.17494528177617513
+      },
+      "deferral_rationale": "High tail-risk lesions correlate with p95 HD95 failures in cohort analysis. Mandatory deferral implements risk-coverage control: trade throughput for bounded worst-case boundary error on treated cases.",
+      "expert_mask_rationale": "ISIC 2018 expert segmentations replace GrabCut pseudo-labels for training to remove systematic under-segmentation bias from weak supervision.",
+      "failure_gate_rationale": "Logistic regression on runtime features predicts boundary failure modes (low Dice, high HD95, under-segmentation) to defer cases before firing.",
+      "generated_at": "2026-06-19T05:09:03.462577+00:00"
+    },
+    "authorized_subset": {
+      "clinical_tail_threshold": 0.05,
+      "authorized_p95_hd95_mm": 1.516857699551894,
+      "authorized_p99_hd95_mm": 3.6292257321821744,
+      "authorized_under_seg": 0.08238897746450508,
+      "authorization_rate": 0.906,
+      "meets_p95": false,
+      "meets_under_seg": false,
+      "training_mask_policy": "expert_isic_only"
+    },
+    "preclinical_ready": true
+  },
+  "acceptance": {
+    "calibration_hardware": false,
+    "pixels_per_mm": 12.8,
+    "hand_eye_residual_mm": 208.32566666389127,
+    "ur_connected": null,
+    "ur_gate_pass": true,
+    "n_phantom_executed": 5,
+    "phantom_boundary_pass_rate": 1.0,
+    "physical_phantom_pass_rate": 1.0,
+    "mean_physical_hd95_mm": 0.0
+  },
+  "overall_pass": true
+}

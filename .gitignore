@@ -1,0 +1,29 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+
+# Local data (download via pipeline)
+data/public/
+data/synthetic/
+outputs/manuscript/
+outputs/p*/campaign/
+outputs/p*/cohort/
+models/sam_vit_b_01ec64.pth
+models/medsam_derm_best.pt
+models/segmentation_best.pt
+models/segmentation_nnu_*.pt
+models/segmentation_deploy.pt
+models/segmentation_combined.pt
+models/segmentation_synthetic.pt
+models/*_deploy.pt
+models/*_history.json
+models/training_history.json
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

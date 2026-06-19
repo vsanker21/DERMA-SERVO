@@ -1,0 +1,21 @@
+{
+  "pattern_cols": 9,
+  "pattern_rows": 6,
+  "square_size_mm": 10.0,
+  "working_distance_mm": 150.0,
+  "samples": [
+    {
+      "image": "pose_00.png",
+      "tcp_mm": [120.0, -80.0, 280.0, 180.0, 0.0, 45.0]
+    },
+    {
+      "image": "pose_01.png",
+      "tcp_mm": [100.0, -60.0, 275.0, 175.0, 5.0, 60.0]
+    },
+    {
+      "image": "pose_02.png",
+      "tcp_mm": [140.0, -90.0, 285.0, 178.0, -3.0, 30.0]
+    }
+  ],
+  "_instructions": "Place checkerboard photos in this directory. Capture UR getActualTCPPose() [m,rad] converted to mm/deg for each pose. Remove this key before running."
+}
